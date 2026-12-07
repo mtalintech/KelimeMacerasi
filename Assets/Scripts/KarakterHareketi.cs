@@ -8,9 +8,12 @@ public float donmeHizi = 250f;
 public float hareketHizi = 5f;
 public float ziplamaGucu = 7f;
 Rigidbody rb;
+private bool ziplamaYapabilir = true;
+
 void Start()
  {
  rb = gameObject.GetComponent<Rigidbody>();
+
  }
 void Update()
 {
@@ -43,9 +46,9 @@ transform.Rotate(Vector3.up, donmeMiktari);
 // tuşuna kullanıcı bastığı anda Ziplama metodu çağrılır.
 
 }
-if (Input.GetButtonDown("Jump"))
+if (ziplamaYapabilir && Input.GetButtonDown("Jump"))
 {
- Ziplama(ziplamaGucu);
+Ziplama(ziplamaGucu);
 }}
 void Ziplama(float ziplamaGucu)
 {
@@ -53,6 +56,16 @@ void Ziplama(float ziplamaGucu)
 // yönünde bir kuvvet uygulanır. Bu nesnenin yukarı doğru
 // zıplamasını sağlar.
 rb.AddForce(Vector3.up * ziplamaGucu, ForceMode.Impulse);
+ziplamaYapabilir = false;
 }
-
+void OnCollisionEnter(Collision collision)
+{
+// KARAKTER nesnesi ile çarpışan nesnenin etiketi Zemin ise
+// başka bir ifadeyle KARAKTER nesnesi Terrain ile temas
+// etti ise tekrar zıplamaya izin verilir.
+if (collision.gameObject.CompareTag("zemin"))
+{
+ziplamaYapabilir = true;
+}
+}
 }
